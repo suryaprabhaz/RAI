@@ -1,5 +1,11 @@
 # RAI
 
+## Take a conversation with you
+
+After a response finishes, choose **Copy chat as Markdown** above the messages. Paste into an editor to review the exchange under You and RAI headings. The export uses the displayed text when available and excludes system and tool roles.
+
+The clipboard may sync across devices. Review prompts, model output and any pasted document text before sharing. For a quick check, send two messages, copy the chat and verify that both turns appear in order. If the WebView denies access, select the messages manually.
+
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4) ![Tauri 2](https://img.shields.io/badge/Tauri-2-117788)
 
 A Windows desktop assistant for streaming conversations, voice input and supervised computer actions. Keep chat history locally and choose a hosted provider or a local model server.
