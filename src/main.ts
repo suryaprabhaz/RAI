@@ -579,6 +579,12 @@ function heroHtml(): string {
   </div>`;
 }
 
+function transcript(messages: Message[]): string {
+  return messages.filter(m => m.role === "user" || m.role === "assistant")
+    .map(m => "## " + (m.role === "user" ? "You" : "RAI") + "\n\n" + displayText(m))
+    .join("\n\n");
+}
+
 function updateStage() {
   const inner = $("#stage-inner");
   if (!inner) return;
@@ -588,7 +594,7 @@ function updateStage() {
     inner.innerHTML = heroHtml();
     return;
   }
-  inner.innerHTML = `<div class="conversation">${S.messages
+  inner.innerHTML = `<div class="conversation">${S.messages.length && !S.generating ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #8884"><small>${S.messages.length} messages</small><button class="ghost-btn" type="button" data-action="copy-chat">${icon("copy",14)} Copy chat as Markdown</button></div>` : ""}${S.messages
     .map(messageHtml)
     .join("")}${approvalHtml()}${alertHtml()}</div>`;
 }
@@ -2169,6 +2175,12 @@ async function handleAction(action: string, target: HTMLElement): Promise<void> 
       const id = target.dataset.id;
       const message = S.messages.find((m) => m.id === id);
       if (message) speakText(message.content, message.id);
+      break;
+    }
+    case "copy-chat": {
+      if (S.generating) return;
+      const ok = await copyText(transcript(S.messages));
+      toast(ok ? "Conversation copied." : "Clipboard unavailable.", ok ? "info" : "error");
       break;
     }
     case "copy-msg": {
